@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sign-in uses Lovable Auth hosted pages; the app collects only the email and role, never passwords. Why: credential steps must stay on the hosted page.
+- An account's role is which table holds its row (`companies` or `drivers`), read in the browser through the Cloud client under RLS. Why: one account can never be both.
+- Matching rules live in `src/lib/matching.ts` with tests in `src/test/matching.test.ts`. Why: one explainable place for location, language and vehicle rules.

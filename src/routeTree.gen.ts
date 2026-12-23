@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthErrorRouteImport } from './routes/auth-error'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as AuthRoleRouteImport } from './routes/auth.$role'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthErrorRoute = AuthErrorRouteImport.update({
   id: '/auth-error',
   path: '/auth-error',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingRoute = OnboardingRouteImport.update({
@@ -44,6 +50,7 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth-error': typeof AuthErrorRoute
+  '/dashboard': typeof DashboardRoute
   '/onboarding': typeof OnboardingRoute
   '/auth/$role': typeof AuthRoleRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth-error': typeof AuthErrorRoute
+  '/dashboard': typeof DashboardRoute
   '/onboarding': typeof OnboardingRoute
   '/auth/$role': typeof AuthRoleRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -59,19 +67,33 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth-error': typeof AuthErrorRoute
+  '/dashboard': typeof DashboardRoute
   '/onboarding': typeof OnboardingRoute
   '/auth/$role': typeof AuthRoleRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth-error' | '/onboarding' | '/auth/$role' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/auth-error'
+    | '/dashboard'
+    | '/onboarding'
+    | '/auth/$role'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth-error' | '/onboarding' | '/auth/$role' | '/api/auth/$'
+  to:
+    | '/'
+    | '/auth-error'
+    | '/dashboard'
+    | '/onboarding'
+    | '/auth/$role'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
     | '/auth-error'
+    | '/dashboard'
     | '/onboarding'
     | '/auth/$role'
     | '/api/auth/$'
@@ -80,6 +102,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthErrorRoute: typeof AuthErrorRoute
+  DashboardRoute: typeof DashboardRoute
   OnboardingRoute: typeof OnboardingRoute
   AuthRoleRoute: typeof AuthRoleRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
@@ -99,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/auth-error'
       fullPath: '/auth-error'
       preLoaderRoute: typeof AuthErrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -128,6 +158,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthErrorRoute: AuthErrorRoute,
+  DashboardRoute: DashboardRoute,
   OnboardingRoute: OnboardingRoute,
   AuthRoleRoute: AuthRoleRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
