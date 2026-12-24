@@ -47,7 +47,7 @@ export const Route = createFileRoute("/auth/$role")({
   component: AuthPage,
   notFoundComponent: () => (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-2xl font-semibold text-primary">Account type not found</h1>
+      <h1 className="text-2xl font-semibold text-foreground">Account type not found</h1>
       <Button asChild>
         <Link to="/">Back to home</Link>
       </Button>
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/auth/$role")({
   ),
   errorComponent: () => (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-      <h1 className="text-2xl font-semibold text-primary">This page didn't load</h1>
+      <h1 className="text-2xl font-semibold text-foreground">This page didn't load</h1>
       <Button asChild>
         <Link to="/">Back to home</Link>
       </Button>
@@ -155,7 +155,7 @@ function AuthPage() {
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                 Account type
               </p>
-              <h1 className="text-2xl font-bold text-primary">{label}</h1>
+              <h1 className="text-2xl font-bold text-foreground">{label}</h1>
             </div>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">

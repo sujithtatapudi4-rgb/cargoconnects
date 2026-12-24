@@ -83,3 +83,8 @@ export function matchOrdersForDriver<O extends MatchOrder>(
       .map((o) => ({ item: o, languageMatch: speaksLanguage(driver, o) })),
   );
 }
+
+/** The driver's saved place that matches the pickup, so the match can be explained. */
+export function matchedPlace(driver: MatchDriver, pickup: string): string | null {
+  return [driver.city, ...driver.service_areas].find((place) => placesMatch(place, pickup)) ?? null;
+}

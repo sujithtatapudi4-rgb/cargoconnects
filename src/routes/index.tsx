@@ -74,8 +74,7 @@ function HeroVideo() {
           <source src={videoAsset.url} type="video/mp4" />
         </video>
       ) : null}
-      <div className="absolute inset-0 -z-10 bg-linear-to-r from-background via-background/85 to-background/40" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-t from-background to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/80 to-ink/35" />
     </>
   );
 }
@@ -113,7 +112,7 @@ function RoleCard({
       <div className="flex size-12 items-center justify-center rounded-xl border border-primary/40 text-primary">
         {icon}
       </div>
-      <h3 className="mt-5 text-2xl font-semibold text-primary">{title}</h3>
+      <h3 className="mt-5 text-2xl font-semibold text-foreground">{title}</h3>
       <p className="mt-2 text-muted-foreground">{text}</p>
       <ul className="mt-5 space-y-3">
         {points.map((point) => (
@@ -168,21 +167,21 @@ function Index() {
         <section className="relative isolate overflow-hidden">
           <HeroVideo />
           <div className="mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-center px-4 py-20">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-glow">
               Transport marketplace
             </p>
-            <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight text-foreground sm:text-6xl">
+            <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight text-ink-foreground sm:text-6xl">
               {t.heroTitle}
             </h1>
-            <p className="mt-5 max-w-2xl text-lg text-foreground/85">{t.heroText}</p>
-            <p className="mt-8 text-sm font-medium text-muted-foreground">{t.heroPrompt}</p>
+            <p className="mt-5 max-w-2xl text-lg text-ink-foreground/90">{t.heroText}</p>
+            <p className="mt-8 text-sm font-medium text-ink-muted">{t.heroPrompt}</p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-12 text-base shadow-(--shadow-gold)">
+              <Button asChild size="lg" className="h-12 text-base shadow-(--shadow-brand)">
                 <Link to="/auth/$role" params={{ role: "company" }}>
                   <Building2 aria-hidden="true" /> {t.company}
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="h-12 border-primary text-base text-primary">
+              <Button asChild size="lg" variant="outline" className="h-12 border-ink-foreground/70 bg-transparent text-base text-ink-foreground hover:bg-ink-foreground hover:text-ink">
                 <Link to="/auth/$role" params={{ role: "driver" }}>
                   <Truck aria-hidden="true" /> {t.driver}
                 </Link>
@@ -192,7 +191,7 @@ function Index() {
         </section>
 
         <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-20">
-          <h2 className="text-3xl font-bold text-primary sm:text-4xl">Two sides. One connection.</h2>
+          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">Two sides. One connection.</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
             Companies post what needs moving. Drivers and vehicle owners find the orders they can
             take. CargoConnect matches both by city, language and vehicle.
@@ -218,9 +217,9 @@ function Index() {
           </div>
         </section>
 
-        <section id="find-cargo" className="border-y border-border bg-card/40">
+        <section id="find-cargo" className="border-y border-border bg-secondary/60">
           <div className="mx-auto max-w-6xl px-4 py-20">
-            <h2 className="text-3xl font-bold text-primary sm:text-4xl">Explore sample loads</h2>
+            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">Explore sample loads</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">
               These are examples that show what an order looks like. They are samples, not verified
               live jobs. Sign in as a driver to see real orders from registered companies.
@@ -301,8 +300,8 @@ function Index() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-20">
-          <div className="rounded-3xl border border-primary/40 bg-card px-6 py-14 text-center shadow-(--shadow-gold)">
-            <h2 className="text-3xl font-bold text-primary sm:text-4xl">
+          <div className="rounded-3xl border border-primary/25 bg-accent px-6 py-14 text-center shadow-(--shadow-brand)">
+            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
               Your next connection starts here.
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
@@ -318,32 +317,32 @@ function Index() {
         </section>
       </main>
 
-      <footer className="border-t border-border">
+      <footer className="bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[minmax(0,2fr)_1fr_1fr]">
           <div>
-            <Logo />
-            <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+            <Logo onDark />
+            <p className="mt-3 max-w-sm text-sm text-ink-muted">
               A transport marketplace that connects companies needing goods moved with drivers and
               vehicle owners who can take suitable orders.
             </p>
           </div>
           <nav aria-label="Explore" className="space-y-2 text-sm">
-            <p className="font-semibold text-primary">Explore</p>
-            <a href="#how-it-works" className="block hover:text-primary">How it works</a>
-            <a href="#find-cargo" className="block hover:text-primary">Find cargo</a>
-            <a href="#for-companies" className="block hover:text-primary">For companies</a>
+            <p className="font-semibold text-ink-foreground">Explore</p>
+            <a href="#how-it-works" className="block text-ink-muted hover:text-ink-foreground">How it works</a>
+            <a href="#find-cargo" className="block text-ink-muted hover:text-ink-foreground">Find cargo</a>
+            <a href="#for-companies" className="block text-ink-muted hover:text-ink-foreground">For companies</a>
           </nav>
           <nav aria-label="Accounts" className="space-y-2 text-sm">
-            <p className="font-semibold text-primary">Accounts</p>
-            <Link to="/auth/$role" params={{ role: "company" }} className="block hover:text-primary">
+            <p className="font-semibold text-ink-foreground">Accounts</p>
+            <Link to="/auth/$role" params={{ role: "company" }} className="block text-ink-muted hover:text-ink-foreground">
               Company login
             </Link>
-            <Link to="/auth/$role" params={{ role: "driver" }} className="block hover:text-primary">
+            <Link to="/auth/$role" params={{ role: "driver" }} className="block text-ink-muted hover:text-ink-foreground">
               Driver / Vehicle Owner login
             </Link>
           </nav>
         </div>
-        <p className="border-t border-border py-5 text-center text-xs text-muted-foreground">
+        <p className="border-t border-ink-foreground/15 py-5 text-center text-xs text-ink-muted">
           © CargoConnect. Matching uses the city text you save, not GPS.
         </p>
       </footer>

@@ -133,7 +133,7 @@ function OnboardingPage() {
           <Logo />
         </Link>
         <div className="mt-8 rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <h1 className="text-2xl font-bold text-primary">Finish your account</h1>
+          <h1 className="text-2xl font-bold text-foreground">Finish your account</h1>
           <div className="mt-4">{body()}</div>
         </div>
       </div>

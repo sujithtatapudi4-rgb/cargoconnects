@@ -88,7 +88,7 @@ function DashboardPage() {
               <p className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
                 {ROLE_LABEL[account.data.role]} account
               </p>
-              <h1 className="mt-1 text-3xl font-bold text-primary">{profile.name}</h1>
+              <h1 className="mt-1 text-3xl font-bold text-foreground">{profile.name}</h1>
             </div>
             {isRole(search.as) && search.as !== account.data.role ? (
               <Notice>
