@@ -79,17 +79,6 @@ function HeroVideo() {
   );
 }
 
-const DRIVER_POINTS = [
-  "Create a profile with your vehicle, capacity and languages",
-  "See orders picked up in your city or service areas",
-  "Call or email the company and express interest",
-];
-const COMPANY_POINTS = [
-  "Post an order with pickup, delivery, cargo, weight and date",
-  "See registered drivers near the pickup with a suitable vehicle",
-  "Contact drivers directly by phone or email",
-];
-
 function RoleCard({
   id,
   icon,
@@ -164,11 +153,11 @@ function Index() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main>
-        <section className="relative isolate overflow-hidden">
+        <section className="relative isolate overflow-hidden bg-ink">
           <HeroVideo />
           <div className="mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-center px-4 py-20">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-glow">
-              Transport marketplace
+              {t.tagline}
             </p>
             <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight text-ink-foreground sm:text-6xl">
               {t.heroTitle}
@@ -191,57 +180,55 @@ function Index() {
         </section>
 
         <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-20">
-          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">Two sides. One connection.</h2>
+          <h2 className="text-3xl font-bold text-foreground sm:text-4xl">{t.howTitle}</h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Companies post what needs moving. Drivers and vehicle owners find the orders they can
-            take. CargoConnect matches both by city, language and vehicle.
+            {t.howText}
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <RoleCard
               icon={<Truck className="size-6" aria-hidden="true" />}
-              title="Drivers / Vehicle Owners"
-              text="List your vehicle once and find orders that fit it."
-              points={DRIVER_POINTS}
+              title={t.driverCardTitle}
+              text={t.driverCardText}
+              points={t.driverPoints}
               role="driver"
-              cta="Sign up as a driver"
+              cta={t.driverCta}
             />
             <RoleCard
               id="for-companies"
               icon={<Building2 className="size-6" aria-hidden="true" />}
-              title="Companies"
-              text="Post an order and reach drivers who can carry it."
-              points={COMPANY_POINTS}
+              title={t.companyCardTitle}
+              text={t.companyCardText}
+              points={t.companyPoints}
               role="company"
-              cta="Sign up as a company"
+              cta={t.companyCta}
             />
           </div>
         </section>
 
         <section id="find-cargo" className="border-y border-border bg-secondary/60">
           <div className="mx-auto max-w-6xl px-4 py-20">
-            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">Explore sample loads</h2>
+            <h2 className="text-3xl font-bold text-foreground sm:text-4xl">{t.samplesTitle}</h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">
-              These are examples that show what an order looks like. They are samples, not verified
-              live jobs. Sign in as a driver to see real orders from registered companies.
+              {t.samplesText}
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem]">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                 <Input
                   type="search"
-                  aria-label="Search sample loads"
-                  placeholder="Search by city or goods"
+                  aria-label={t.searchLabel}
+                  placeholder={t.searchPlaceholder}
                   value={q}
                   onChange={(e) => setFilter({ q: e.target.value })}
                   className="h-11 pl-9"
                 />
               </div>
               <Select value={truck} onValueChange={(v) => setFilter({ truck: v })}>
-                <SelectTrigger aria-label="Truck type" className="h-11">
+                <SelectTrigger aria-label={t.truckLabel} className="h-11">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All truck types</SelectItem>
+                  <SelectItem value="all">{t.allTrucks}</SelectItem>
                   {VEHICLE_TYPES.map((type) => (
                     <SelectItem key={type} value={type}>
                       {type}
@@ -253,8 +240,8 @@ function Index() {
 
             {loads.length === 0 ? (
               <div className="mt-8">
-                <EmptyState title="No sample loads match your search">
-                  Try a different city or choose “All truck types”.
+                <EmptyState title={t.noSamplesTitle}>
+                  {t.noSamplesText}
                 </EmptyState>
               </div>
             ) : (
@@ -262,8 +249,8 @@ function Index() {
                 {loads.map((load) => (
                   <li key={load.id} className="rounded-2xl border border-border bg-card p-5">
                     <div className="flex items-center justify-between gap-3">
-                      <Pill tone="muted">Sample</Pill>
-                      <Pill tone="green">Open</Pill>
+                      <Pill tone="muted">{t.sample}</Pill>
+                      <Pill tone="green">{t.open}</Pill>
                     </div>
                     <p className="mt-4 flex items-center gap-2 font-display text-lg font-semibold">
                       <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -280,7 +267,7 @@ function Index() {
                       <div className="flex items-center gap-2">
                         <Weight className="size-4 shrink-0 text-primary" aria-hidden="true" />
                         <dt className="sr-only">Weight</dt>
-                        <dd>{load.weightTonnes} tonnes</dd>
+                        <dd>{load.weightTonnes} {t.tonnes}</dd>
                       </div>
                       <div className="flex items-center gap-2">
                         <Truck className="size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -289,7 +276,7 @@ function Index() {
                       </div>
                     </dl>
                     <p className="mt-4 border-t border-border pt-3 text-sm text-muted-foreground">
-                      Sample budget{" "}
+                      {t.sampleBudget}{" "}
                       <span className="font-semibold text-primary">{load.budget}</span>
                     </p>
                   </li>
@@ -302,15 +289,14 @@ function Index() {
         <section className="mx-auto max-w-6xl px-4 py-20">
           <div className="rounded-3xl border border-primary/25 bg-accent px-6 py-14 text-center shadow-(--shadow-brand)">
             <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
-              Your next connection starts here.
+              {t.ctaTitle}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-              Create a company account, post your first order and see which registered drivers can
-              take it.
+              {t.ctaText}
             </p>
             <Button asChild size="lg" className="mt-7 h-12 text-base">
               <Link to="/auth/$role" params={{ role: "company" }} search={{ mode: "register" }}>
-                Create a company account <ArrowRight aria-hidden="true" />
+                {t.ctaButton} <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
           </div>
@@ -322,28 +308,27 @@ function Index() {
           <div>
             <Logo onDark />
             <p className="mt-3 max-w-sm text-sm text-ink-muted">
-              A transport marketplace that connects companies needing goods moved with drivers and
-              vehicle owners who can take suitable orders.
+              {t.footerText}
             </p>
           </div>
           <nav aria-label="Explore" className="space-y-2 text-sm">
-            <p className="font-semibold text-ink-foreground">Explore</p>
-            <a href="#how-it-works" className="block text-ink-muted hover:text-ink-foreground">How it works</a>
-            <a href="#find-cargo" className="block text-ink-muted hover:text-ink-foreground">Find cargo</a>
-            <a href="#for-companies" className="block text-ink-muted hover:text-ink-foreground">For companies</a>
+            <p className="font-semibold text-ink-foreground">{t.footerExplore}</p>
+            <a href="#how-it-works" className="block text-ink-muted hover:text-ink-foreground">{t.navHow}</a>
+            <a href="#find-cargo" className="block text-ink-muted hover:text-ink-foreground">{t.navFind}</a>
+            <a href="#for-companies" className="block text-ink-muted hover:text-ink-foreground">{t.navCompanies}</a>
           </nav>
           <nav aria-label="Accounts" className="space-y-2 text-sm">
-            <p className="font-semibold text-ink-foreground">Accounts</p>
+            <p className="font-semibold text-ink-foreground">{t.footerAccounts}</p>
             <Link to="/auth/$role" params={{ role: "company" }} className="block text-ink-muted hover:text-ink-foreground">
-              Company login
+              {t.companyLogin}
             </Link>
             <Link to="/auth/$role" params={{ role: "driver" }} className="block text-ink-muted hover:text-ink-foreground">
-              Driver / Vehicle Owner login
+              {t.driverLogin}
             </Link>
           </nav>
         </div>
         <p className="border-t border-ink-foreground/15 py-5 text-center text-xs text-ink-muted">
-          © CargoConnect. Matching uses the city text you save, not GPS.
+          {t.footerNote}
         </p>
       </footer>
     </div>
